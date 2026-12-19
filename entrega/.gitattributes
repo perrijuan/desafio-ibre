@@ -1,0 +1,3 @@
+# Preserve the exact bytes of the reference corpus and generated validation artifacts.
+dados/noticias_brutas.json -text
+*.csv -text

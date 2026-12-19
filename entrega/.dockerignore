@@ -1,0 +1,10 @@
+*
+!Dockerfile
+!requirements.txt
+!*.py
+!*.R
+!*.sh
+!dados/
+!dados/noticias_brutas.json
+!docs/
+!docs/diagrama.html

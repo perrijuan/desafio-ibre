@@ -1,0 +1,29 @@
+Acervo fictício do IBRE | Estatísticas descritivas
+63 notícias, 61 títulos distintos, 13 sem categoria original.
+Palavras por corpo de notícia, incluindo republicações
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   1.00   54.50   60.00   58.89   65.00   75.00 
+                   tema observadas previstas
+    Atividade Econômica          9         2
+        Contas Públicas          8         2
+               Inflação          9         2
+    Mercado de Trabalho          8         2
+     Política Monetária          8         2
+ Setor Externo e Câmbio          8         3
+Validação agrupada em quatro partes. F1 macro e acurácia
+svm 0.6857 0.7 
+lstm 0.3414 0.36 
+ modelo                   tema n precisao revocacao    f1
+    svm    Atividade Econômica 9    0.500     0.222 0.308
+    svm        Contas Públicas 8    0.857     0.750 0.800
+    svm               Inflação 9    0.615     0.889 0.727
+    svm    Mercado de Trabalho 8    0.750     0.750 0.750
+    svm     Política Monetária 8    0.778     0.875 0.824
+    svm Setor Externo e Câmbio 8    0.667     0.750 0.706
+   lstm    Atividade Econômica 9    0.250     0.111 0.154
+   lstm        Contas Públicas 8    0.375     0.375 0.375
+   lstm               Inflação 9    0.167     0.111 0.133
+   lstm    Mercado de Trabalho 8    0.273     0.375 0.316
+   lstm     Política Monetária 8    0.500     0.750 0.600
+   lstm Setor Externo e Câmbio 8    0.444     0.500 0.471
+10 previsões para revisão em 13 . A sinalização não comprova erro.

@@ -1,0 +1,4 @@
+representacao,avaliados,acertos,f1_macro,acuracia
+tfidf_palavras,50,35,0.685729467,0.700000000
+tfidf_caracteres,50,41,0.817592593,0.820000000
+e5,50,41,0.813589529,0.820000000
