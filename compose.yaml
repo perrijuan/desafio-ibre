@@ -1,0 +1,32 @@
+name: ibre-webtop
+services:
+  webtop:
+    image: ibre-webtop:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: America/Sao_Paulo
+      TITLE: 'FGV IBRE | Ubuntu LXQt'
+      HF_HOME: /config/.cache/huggingface
+      SELKIES_MANUAL_WIDTH: '1600'
+      SELKIES_MANUAL_HEIGHT: '896'
+      SELKIES_FRAMERATE: '30-30'
+      SELKIES_USE_PAINT_OVER_QUALITY: 'false'
+    ports:
+      - '127.0.0.1:3301:3001'
+    volumes:
+      - webtop-config:/config
+      - ./workspace:/workspace
+    shm_size: 1gb
+    restart: 'no'
+    healthcheck:
+      test: ['CMD', 'curl', '--insecure', '--fail', '--silent', 'https://127.0.0.1:3001/']
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 6
+volumes:
+  webtop-config:

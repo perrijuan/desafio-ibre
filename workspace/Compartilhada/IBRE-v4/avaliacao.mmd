@@ -1,0 +1,31 @@
+sequenceDiagram
+    actor A as Analista
+    participant D as Acervo limpo
+    participant B as BM25 e E5
+    participant C as RRF e mMARCO
+    participant J as Qwen local
+    participant DB as DuckDB
+    participant R as R e Python
+    participant W as Painel
+    participant S as Selenium
+    A->>B: Quatro consultas
+    D->>B: 61 títulos distintos
+    B->>C: Listas lexical e semântica
+    C->>C: Fundir e reordenar 15 candidatos
+    C->>DB: Top 3 por método e consulta
+    DB->>DB: Identificar pares únicos
+    loop 3 e 5 demonstrações
+        loop Cada consulta e notícia
+            DB->>J: Somente consulta, título e corpo
+            J-->>DB: Nota de 0 a 3 e justificativa
+        end
+    end
+    DB->>R: Exportar notas e posições
+    opt Notas humanas disponíveis
+        A->>R: Notas cegas para os mesmos pares
+        R->>R: Kappa quadrático
+    end
+    R->>R: Calcular e verificar P@3, MRR@3 e nDCG@3
+    R->>W: Gerar HTML local
+    S->>W: Conferir consulta, método, posição e justificativas
+    W-->>A: Comparação dos métodos e prompts

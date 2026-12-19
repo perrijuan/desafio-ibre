@@ -1,0 +1,45 @@
+consulta,id,shots,nota,motivo,modelo,digest
+valorização do dólar e impacto nas exportações,47,3,1,"Tangencial, não detalha impacto nas exportações.",qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+aumento do preço da gasolina,51,3,1,"Referência a alimentos, não diretamente a gasolina.",qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+aumento do preço da gasolina,14,3,0,Não há relação com aumento do preço da gasolina.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+queda da atividade industrial,48,3,2,Cobertura parcial da queda da atividade industrial.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+déficit fiscal e endividamento do governo,54,3,2,Menciona superávit e não déficit.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+queda da atividade industrial,33,3,0,Notícia não relacionada à queda da atividade industrial.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+queda da atividade industrial,63,3,2,Cobertura parcial da queda da atividade industrial.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+valorização do dólar e impacto nas exportações,9,3,0,Nenhuma relação com valorização do dólar e impacto nas exportações.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+aumento do preço da gasolina,58,3,0,Nenhuma relação com aumento da gasolina.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+queda da atividade industrial,38,3,0,Não menciona a atividade industrial.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+valorização do dólar e impacto nas exportações,7,3,2,Mencionam aumento de reservas e valorização do dólar.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+queda da atividade industrial,43,3,0,"Notícia sobre IBC-Br, não sobre queda da atividade industrial.",qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+déficit fiscal e endividamento do governo,57,3,2,Cobertura básica dos déficits e endividamento.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+aumento do preço da gasolina,9,3,2,"Menciona aumento de preços, mas não específico para gasolina.",qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+déficit fiscal e endividamento do governo,60,3,2,Mencionam dívida e endividamento.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+aumento do preço da gasolina,22,3,0,Nenhuma relação com aumento do preço da gasolina.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+valorização do dólar e impacto nas exportações,6,3,2,Cobertura parcial do impacto nas exportações.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+déficit fiscal e endividamento do governo,1,3,2,Cobertura de parte do endividamento e déficit.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+déficit fiscal e endividamento do governo,40,3,2,"Menciona déficit fiscal, embora não detalhe endividamento.",qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+aumento do preço da gasolina,7,3,0,Nenhuma relação com aumento do preço da gasolina.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+aumento do preço da gasolina,17,3,0,Nenhuma relação com aumento do preço da gasolina.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+valorização do dólar e impacto nas exportações,22,3,2,Mencionou valorização do dólar e impacto nas exportações.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+valorização do dólar e impacto nas exportações,47,5,1,Tangencial sem detalhar impacto nas exportações.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+aumento do preço da gasolina,51,5,2,"Referência a alimentos em geral, não especificamente gasolina.",qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+aumento do preço da gasolina,14,5,1,"Tangencial, não menciona impacto direto na gasolina.",qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+queda da atividade industrial,48,5,3,Descrito queda na atividade industrial.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+déficit fiscal e endividamento do governo,54,5,1,"Tangencial, fala sobre superávit e não sobre déficit fiscal.",qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+queda da atividade industrial,33,5,1,Tangencial e direção oposta à consulta.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+queda da atividade industrial,63,5,2,Cobertura parcial da queda da atividade industrial.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+valorização do dólar e impacto nas exportações,9,5,1,"Tangencial, foco no IPCA e não diretamente no impacto nas exportações.",qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+aumento do preço da gasolina,58,5,1,"Tangencial, foco na eletricidade e não na gasolina.",qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+queda da atividade industrial,38,5,1,"Tangencial, fala sobre importações e não diretamente sobre a queda da atividade industrial.",qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+valorização do dólar e impacto nas exportações,7,5,2,Informa sobre valorização do dólar e impacto nas reservas internacionais.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+queda da atividade industrial,43,5,1,"Tangencial, não menciona a queda da atividade industrial.",qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+déficit fiscal e endividamento do governo,57,5,2,Cobertura parcial do déficit fiscal e endividamento.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+aumento do preço da gasolina,9,5,2,Foca o impacto da gasolina no IPCA.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+déficit fiscal e endividamento do governo,60,5,2,"Menciona aumento da dívida, mas não detalha impacto no déficit fiscal.",qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+aumento do preço da gasolina,22,5,1,"Tangencial, não explicita impacto direto na gasolina.",qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+valorização do dólar e impacto nas exportações,6,5,3,Explica impacto do dólar na inflação e exportações.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+déficit fiscal e endividamento do governo,1,5,2,Cobertura parcial dos dois pontos solicitados.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+déficit fiscal e endividamento do governo,40,5,2,Cobertura parcial do endividamento.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+aumento do preço da gasolina,7,5,0,Nenhuma relação com aumento do preço da gasolina.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+aumento do preço da gasolina,17,5,1,"Tangencial, não menciona impacto direto na gasolina.",qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+valorização do dólar e impacto nas exportações,22,5,2,Impacto do dólar no mercado de exportações.,qwen2.5:3b,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b

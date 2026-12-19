@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    participant D as Acervo
+    participant P as Limpeza
+    participant T as TF-IDF
+    participant S as SVM
+    participant M as MLP
+    participant F as Fila de revisão
+    actor R as Analista
+    D->>P: 63 notícias brutas
+    P->>P: Validar IDs, remover HTML e cabeçalhos
+    P->>T: Títulos e corpos limpos
+    Note over T,F: Validação com 50 rótulos conhecidos
+    loop 30 divisões com 4 partições agrupadas por título
+        T->>T: Ajustar vocabulário só no treino
+        T->>S: Vetores de treino e validação
+        T->>M: Mesmos vetores
+        S-->>F: Classe prevista e margem
+        M-->>F: Apoio às 6 classes
+        F->>F: Reunir previsões fora do treino por divisão
+        F->>F: Contar erros nas 10 primeiras de cada fila
+    end
+    Note over T,F: Aplicação às 13 notícias sem rótulo
+    T->>T: Reajustar com as 50 rotuladas
+    T->>S: Treinar e aplicar
+    T->>M: Treinar e aplicar
+    S-->>F: Preservar categoria principal
+    M-->>F: Apoio à classe escolhida pelo SVM
+    F->>F: Textos curtos primeiro, depois menor apoio
+    alt Entre as 3 primeiras ou corpo menor que 30 caracteres
+        F->>R: Solicitar revisão
+    else Demais casos
+        F->>F: Manter na fila sem alerta
+    end
+    F-->>R: fila_mlp.csv com todos os 13 IDs

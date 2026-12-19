@@ -1,0 +1,82 @@
+﻿63 50 Counter({'Inflação': 9, 'Atividade Econômica': 9, 'Contas Públicas': 8, 'Mercado de Trabalho': 8, 'Política Monetária': 8, 'Setor Externo e Câmbio': 8})
+word 0.46164021164021163
+                        precision    recall  f1-score   support
+
+   Atividade Econômica       0.50      0.67      0.57         9
+       Contas Públicas       0.25      0.12      0.17         8
+              Inflação       0.56      0.56      0.56         9
+   Mercado de Trabalho       0.50      0.38      0.43         8
+    Política Monetária       0.67      0.50      0.57         8
+Setor Externo e Câmbio       0.38      0.62      0.48         8
+
+              accuracy                           0.48        50
+             macro avg       0.48      0.47      0.46        50
+          weighted avg       0.48      0.48      0.47        50
+
+1 Contas Públicas -> Mercado de Trabalho Despesa com juros da dívida pública chega a 6,2% do PIB em doze meses
+6 Setor Externo e Câmbio -> Mercado de Trabalho Real tem a maior desvalorização entre moedas emergentes em 2024
+9 Inflação -> Atividade Econômica Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro
+10 Mercado de Trabalho -> Contas Públicas Informalidade chega a 38,9% da população ocupada
+11 Política Monetária -> Setor Externo e Câmbio Banco Central ajusta regras de depósito compulsório sobre depósitos à vista
+13 Política Monetária -> Inflação Presidente do Banco Central diz que a meta de inflação segue como âncora das expectativas
+14 Política Monetária -> Atividade Econômica Boletim Focus: mercado eleva projeção da Selic para o fim de 2025
+17 Contas Públicas -> Inflação Gastos com benefícios previdenciários crescem 8,1% e pressionam o teto de gastos
+18 Setor Externo e Câmbio -> Atividade Econômica Exportações de petróleo batem recorde e ampliam presença do Brasil no mercado global
+20 Inflação -> Política Monetária Inflação de serviços segue resistente e preocupa analistas
+21 Política Monetária -> Setor Externo e Câmbio Brasil mantém uma das maiores taxas de juros reais do mundo, mostra ranking
+23 Mercado de Trabalho -> Inflação Reajustes salariais em negociações coletivas superam a inflação pelo décimo mês seguido
+25 Contas Públicas -> Setor Externo e Câmbio Arrecadação federal bate recorde para o mês de julho e soma R$ 201 bilhões
+26 Inflação -> Mercado de Trabalho Núcleos de inflação ficam acima do centro da meta pelo terceiro mês seguido
+28 Mercado de Trabalho -> Contas Públicas Subutilização da força de trabalho cai para 15,7% e é a menor desde 2015
+30 Atividade Econômica -> Contas Públicas PIB cresce 0,8% no primeiro trimestre e supera expectativas do mercado
+35 Contas Públicas -> Atividade Econômica Câmara aprova regulamentação da reforma tributária e define alíquota de referência
+38 Setor Externo e Câmbio -> Política Monetária Importações de bens de capital caem 5% e refletem juros elevados
+39 Contas Públicas -> Atividade Econômica Projeção de déficit primário para 2025 sobe para 0,7% do PIB, mostra consenso de mercado
+40 Contas Públicas -> Setor Externo e Câmbio Governo central tem déficit primário de R$ 18,4 bilhões em maio
+43 Atividade Econômica -> Setor Externo e Câmbio IBC-Br indica expansão de 0,3% da atividade econômica em setembro
+48 Atividade Econômica -> Inflação Produção industrial recua 0,9% em abril e interrompe sequência de altas
+49 Mercado de Trabalho -> Setor Externo e Câmbio Rendimento médio real dos trabalhadores atinge o maior valor da série
+52 Inflação -> Atividade Econômica Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro
+54 Contas Públicas -> Setor Externo e Câmbio Estados e municípios têm superávit primário de R$ 22 bilhões no semestre
+62 Mercado de Trabalho -> Setor Externo e Câmbio Desemprego entre mulheres é 2,8 pontos percentuais maior do que entre homens
+char_wb 0.4591269841269841
+                        precision    recall  f1-score   support
+
+   Atividade Econômica       0.42      0.56      0.48         9
+       Contas Públicas       0.50      0.38      0.43         8
+              Inflação       0.33      0.33      0.33         9
+   Mercado de Trabalho       0.29      0.25      0.27         8
+    Política Monetária       0.62      0.62      0.62         8
+Setor Externo e Câmbio       0.62      0.62      0.62         8
+
+              accuracy                           0.46        50
+             macro avg       0.46      0.46      0.46        50
+          weighted avg       0.46      0.46      0.46        50
+
+1 Contas Públicas -> Mercado de Trabalho Despesa com juros da dívida pública chega a 6,2% do PIB em doze meses
+2 Mercado de Trabalho -> Atividade Econômica Setor de serviços lidera a abertura de vagas e responde por 60% do saldo do ano
+6 Setor Externo e Câmbio -> Mercado de Trabalho Real tem a maior desvalorização entre moedas emergentes em 2024
+7 Setor Externo e Câmbio -> Política Monetária Reservas internacionais sobem para US$ 361 bilhões após leilões do Banco Central
+8 Inflação -> Política Monetária Expectativa de inflação dos consumidores recua em setembro, aponta sondagem
+9 Inflação -> Atividade Econômica Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro
+10 Mercado de Trabalho -> Contas Públicas Informalidade chega a 38,9% da população ocupada
+13 Política Monetária -> Inflação Presidente do Banco Central diz que a meta de inflação segue como âncora das expectativas
+14 Política Monetária -> Atividade Econômica Boletim Focus: mercado eleva projeção da Selic para o fim de 2025
+17 Contas Públicas -> Inflação Gastos com benefícios previdenciários crescem 8,1% e pressionam o teto de gastos
+19 Atividade Econômica -> Inflação Confiança da indústria sobe 1,6 ponto em outubro, aponta FGV IBRE
+20 Inflação -> Política Monetária Inflação de serviços segue resistente e preocupa analistas
+21 Política Monetária -> Mercado de Trabalho Brasil mantém uma das maiores taxas de juros reais do mundo, mostra ranking
+23 Mercado de Trabalho -> Inflação Reajustes salariais em negociações coletivas superam a inflação pelo décimo mês seguido
+25 Contas Públicas -> Setor Externo e Câmbio Arrecadação federal bate recorde para o mês de julho e soma R$ 201 bilhões
+26 Inflação -> Mercado de Trabalho Núcleos de inflação ficam acima do centro da meta pelo terceiro mês seguido
+28 Mercado de Trabalho -> Contas Públicas Subutilização da força de trabalho cai para 15,7% e é a menor desde 2015
+30 Atividade Econômica -> Contas Públicas PIB cresce 0,8% no primeiro trimestre e supera expectativas do mercado
+35 Contas Públicas -> Mercado de Trabalho Câmara aprova regulamentação da reforma tributária e define alíquota de referência
+36 Setor Externo e Câmbio -> Atividade Econômica Investimento direto no país chega a US$ 7,5 bilhões e supera projeção
+39 Contas Públicas -> Atividade Econômica Projeção de déficit primário para 2025 sobe para 0,7% do PIB, mostra consenso de mercado
+43 Atividade Econômica -> Inflação IBC-Br indica expansão de 0,3% da atividade econômica em setembro
+48 Atividade Econômica -> Inflação Produção industrial recua 0,9% em abril e interrompe sequência de altas
+49 Mercado de Trabalho -> Setor Externo e Câmbio Rendimento médio real dos trabalhadores atinge o maior valor da série
+52 Inflação -> Atividade Econômica Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro
+58 Inflação -> Atividade Econômica Energia elétrica puxa a alta do IPCA-15 de agosto
+62 Mercado de Trabalho -> Setor Externo e Câmbio Desemprego entre mulheres é 2,8 pontos percentuais maior do que entre homens

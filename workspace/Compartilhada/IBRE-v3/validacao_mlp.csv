@@ -1,0 +1,51 @@
+id,titulo,svm,mlp,curto,apoio_mlp,margem,real,erro
+38,Importações de bens de capital caem 5% e refletem juros elevados,Política Monetária,Atividade Econômica,False,0.2026929016381056,0.0037592799113028708,Setor Externo e Câmbio,1
+11,Banco Central ajusta regras de depósito compulsório sobre depósitos à vista,Política Monetária,Setor Externo e Câmbio,False,0.2219548793893942,0.01356502540173743,Política Monetária,0
+34,Safra recorde de soja eleva a projeção de crescimento do PIB agropecuário,Contas Públicas,Contas Públicas,False,0.22516923059352903,0.019540967463372305,Atividade Econômica,1
+21,"Brasil mantém uma das maiores taxas de juros reais do mundo, mostra ranking",Inflação,Inflação,False,0.23189598496211872,0.06400405673371012,Política Monetária,1
+32,"Volume de serviços sobe 0,5% em agosto e atinge patamar recorde",Inflação,Inflação,False,0.2552518874187972,0.047873863247254844,Atividade Econômica,1
+55,"Volume de serviços sobe 0,5% em agosto e atinge patamar recorde",Inflação,Inflação,False,0.2552518874187972,0.047873863247254844,Atividade Econômica,1
+20,Inflação de serviços segue resistente e preocupa analistas,Inflação,Inflação,False,0.2581643773899225,0.03992739233701181,Inflação,0
+48,"Produção industrial recua 0,9% em abril e interrompe sequência de altas",Mercado de Trabalho,Mercado de Trabalho,False,0.27579677371630007,0.02567122375121711,Atividade Econômica,1
+62,"Desemprego entre mulheres é 2,8 pontos percentuais maior do que entre homens",Setor Externo e Câmbio,Setor Externo e Câmbio,False,0.28362171343169806,0.05524431737427199,Mercado de Trabalho,1
+30,"PIB cresce 0,8% no primeiro trimestre e supera expectativas do mercado",Atividade Econômica,Atividade Econômica,False,0.29407849479487064,0.04932014415225505,Atividade Econômica,0
+25,Arrecadação federal bate recorde para o mês de julho e soma R$ 201 bilhões,Setor Externo e Câmbio,Setor Externo e Câmbio,False,0.2958392661019006,0.011891135538601716,Contas Públicas,1
+8,"Expectativa de inflação dos consumidores recua em setembro, aponta sondagem",Atividade Econômica,Atividade Econômica,False,0.3007089137289143,0.023773099962018762,Inflação,1
+1,"Despesa com juros da dívida pública chega a 6,2% do PIB em doze meses",Contas Públicas,Contas Públicas,False,0.3055102155166666,0.08194043180032023,Contas Públicas,0
+23,Reajustes salariais em negociações coletivas superam a inflação pelo décimo mês seguido,Inflação,Inflação,False,0.31435742344844864,0.18734903559177352,Mercado de Trabalho,1
+28,"Subutilização da força de trabalho cai para 15,7% e é a menor desde 2015",Mercado de Trabalho,Mercado de Trabalho,False,0.31690412375113164,0.0050496823987112305,Mercado de Trabalho,0
+43,"IBC-Br indica expansão de 0,3% da atividade econômica em setembro",Política Monetária,Política Monetária,False,0.3332857700473419,0.1161335818100468,Atividade Econômica,1
+35,Câmara aprova regulamentação da reforma tributária e define alíquota de referência,Atividade Econômica,Atividade Econômica,False,0.33462655925622226,0.14668998424988683,Contas Públicas,1
+44,"Taxa de investimento atinge 17,8% do PIB e acende otimismo sobre a oferta",Setor Externo e Câmbio,Setor Externo e Câmbio,False,0.33646802750152904,0.12933505628443537,Atividade Econômica,1
+10,"Informalidade chega a 38,9% da população ocupada",Mercado de Trabalho,Mercado de Trabalho,False,0.34328835034120403,0.10703679922373,Mercado de Trabalho,0
+6,Real tem a maior desvalorização entre moedas emergentes em 2024,Mercado de Trabalho,Mercado de Trabalho,False,0.3563686118573605,0.008323642802519682,Setor Externo e Câmbio,1
+17,"Gastos com benefícios previdenciários crescem 8,1% e pressionam o teto de gastos",Contas Públicas,Contas Públicas,False,0.35985215967485257,0.09605248656552523,Contas Públicas,0
+18,Exportações de petróleo batem recorde e ampliam presença do Brasil no mercado global,Setor Externo e Câmbio,Setor Externo e Câmbio,False,0.36206047532177865,0.12683918650016496,Setor Externo e Câmbio,0
+49,Rendimento médio real dos trabalhadores atinge o maior valor da série,Mercado de Trabalho,Mercado de Trabalho,False,0.38029218003880183,0.03622606905986686,Mercado de Trabalho,0
+19,"Confiança da indústria sobe 1,6 ponto em outubro, aponta FGV IBRE",Inflação,Inflação,False,0.4189819541418914,0.037049696282565325,Atividade Econômica,1
+9,"Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro",Inflação,Inflação,False,0.4406263628512518,0.18255578473863338,Inflação,0
+52,"Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro",Inflação,Inflação,False,0.4406263628512518,0.18255578473863338,Inflação,0
+14,Boletim Focus: mercado eleva projeção da Selic para o fim de 2025,Política Monetária,Política Monetária,False,0.48473317593796206,0.29044307667515856,Política Monetária,0
+5,Ata do Copom aponta incerteza fiscal e expectativas desancoradas,Política Monetária,Política Monetária,False,0.49928800759813685,0.183701833210972,Política Monetária,0
+58,Energia elétrica puxa a alta do IPCA-15 de agosto,Inflação,Inflação,False,0.5313204742545201,0.4142939161677613,Inflação,0
+26,Núcleos de inflação ficam acima do centro da meta pelo terceiro mês seguido,Inflação,Inflação,False,0.5730044557400592,0.2650601776652862,Inflação,0
+59,"Uso da capacidade instalada da indústria sobe para 81,6% em junho",Atividade Econômica,Atividade Econômica,False,0.5746500034045227,0.4010133928724034,Atividade Econômica,0
+51,IPC-S acelera na segunda quadrissemana de julho com alta dos alimentos in natura,Inflação,Inflação,False,0.5961807748702137,0.49487069482630935,Inflação,0
+39,"Projeção de déficit primário para 2025 sobe para 0,7% do PIB, mostra consenso de mercado",Contas Públicas,Contas Públicas,False,0.5967653043047928,0.2974192623956658,Contas Públicas,0
+54,Estados e municípios têm superávit primário de R$ 22 bilhões no semestre,Contas Públicas,Contas Públicas,False,0.5976138925403188,0.3527086575201151,Contas Públicas,0
+12,"Copom reduz a Selic em 0,25 ponto percentual e interrompe sequência de manutenções",Política Monetária,Política Monetária,False,0.6499483671150783,0.5405387245617219,Política Monetária,0
+63,"Indústria fecha vagas em dois meses seguidos, mostram dados do Caged",Mercado de Trabalho,Mercado de Trabalho,False,0.6608780006593893,0.5434993022741754,Mercado de Trabalho,0
+2,Setor de serviços lidera a abertura de vagas e responde por 60% do saldo do ano,Mercado de Trabalho,Mercado de Trabalho,False,0.673067753556572,0.5802575188302107,Mercado de Trabalho,0
+57,Governo bloqueia R$ 15 bilhões do Orçamento para cumprir meta fiscal,Contas Públicas,Contas Públicas,False,0.6761577516049799,0.604057822655902,Contas Públicas,0
+13,Presidente do Banco Central diz que a meta de inflação segue como âncora das expectativas,Política Monetária,Política Monetária,False,0.690668609738977,0.5099742860015127,Política Monetária,0
+50,"Déficit em transações correntes soma US$ 3,9 bilhões em setembro",Setor Externo e Câmbio,Setor Externo e Câmbio,False,0.6914797760968283,0.5769573415838407,Setor Externo e Câmbio,0
+7,Reservas internacionais sobem para US$ 361 bilhões após leilões do Banco Central,Setor Externo e Câmbio,Setor Externo e Câmbio,False,0.700714143710616,0.49944487719425,Setor Externo e Câmbio,0
+53,Caged: país cria 220 mil vagas formais em maio,Mercado de Trabalho,Mercado de Trabalho,False,0.704419059527494,0.5659197457914458,Mercado de Trabalho,0
+3,Economistas divergem sobre o início de um novo ciclo de alta da Selic,Política Monetária,Política Monetária,False,0.7381117103107635,0.4731779546620842,Política Monetária,0
+15,"IGP-M recua 0,40% em junho com queda dos preços agrícolas no atacado",Inflação,Inflação,False,0.7383662631058991,0.4784402221509372,Inflação,0
+40,"Governo central tem déficit primário de R$ 18,4 bilhões em maio",Contas Públicas,Contas Públicas,False,0.7579404540840518,0.6344784634609086,Contas Públicas,0
+36,"Investimento direto no país chega a US$ 7,5 bilhões e supera projeção",Setor Externo e Câmbio,Setor Externo e Câmbio,False,0.8214667572985493,0.7779178750639422,Setor Externo e Câmbio,0
+45,"Exportações de carne bovina para a China crescem 18% e somam US$ 4,2 bilhões",Setor Externo e Câmbio,Setor Externo e Câmbio,False,0.822561421239903,0.734540882233399,Setor Externo e Câmbio,0
+24,"Balança comercial tem superávit de US$ 8,3 bilhões em agosto",Setor Externo e Câmbio,Setor Externo e Câmbio,False,0.9105194819133715,0.9257525544047234,Setor Externo e Câmbio,0
+56,"IPCA de março desacelera para 0,16% com alívio nos preços de alimentos",Inflação,Inflação,False,0.9317663489199474,1.1284699940057403,Inflação,0
+46,"Copom mantém a Selic em 10,50% e sinaliza cautela nos próximos passos",Política Monetária,Política Monetária,False,0.9709781406123325,1.3755137253787253,Política Monetária,0

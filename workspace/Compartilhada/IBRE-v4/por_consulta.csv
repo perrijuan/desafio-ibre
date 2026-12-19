@@ -1,0 +1,33 @@
+"consulta","shots","metodo","P3","RR3","NDCG3"
+"aumento do preço da gasolina",3,"BM25",0.333333333333333,1,0.82623465712856
+"déficit fiscal e endividamento do governo",3,"BM25",1,1,1
+"queda da atividade industrial",3,"BM25",0.333333333333333,1,0.613147192765458
+"valorização do dólar e impacto nas exportações",3,"BM25",0.333333333333333,1,0.547491847026549
+"aumento do preço da gasolina",5,"BM25",0.333333333333333,1,0.673293462442935
+"déficit fiscal e endividamento do governo",5,"BM25",1,1,1
+"queda da atividade industrial",5,"BM25",0.333333333333333,1,0.865656572066332
+"valorização do dólar e impacto nas exportações",5,"BM25",0.333333333333333,1,0.39748037316476
+"aumento do preço da gasolina",3,"E5",0.333333333333333,1,1
+"déficit fiscal e endividamento do governo",3,"E5",1,1,1
+"queda da atividade industrial",3,"E5",0.666666666666667,1,1
+"valorização do dólar e impacto nas exportações",3,"E5",0.666666666666667,1,0.843573757992415
+"aumento do preço da gasolina",5,"E5",0.666666666666667,1,1
+"déficit fiscal e endividamento do governo",5,"E5",1,1,1
+"queda da atividade industrial",5,"E5",0.666666666666667,1,1
+"valorização do dólar e impacto nas exportações",5,"E5",0.666666666666667,1,0.518897201264301
+"aumento do preço da gasolina",3,"Final",0.333333333333333,1,0.82623465712856
+"déficit fiscal e endividamento do governo",3,"Final",1,1,1
+"queda da atividade industrial",3,"Final",0.666666666666667,1,1
+"valorização do dólar e impacto nas exportações",3,"Final",1,1,1
+"aumento do preço da gasolina",5,"Final",0.333333333333333,1,0.766009861291009
+"déficit fiscal e endividamento do governo",5,"Final",0.666666666666667,1,0.843573757992415
+"queda da atividade industrial",5,"Final",0.666666666666667,1,1
+"valorização do dólar e impacto nas exportações",5,"Final",1,1,0.80755888050572
+"aumento do preço da gasolina",3,"RRF",0.333333333333333,1,0.82623465712856
+"déficit fiscal e endividamento do governo",3,"RRF",1,1,1
+"queda da atividade industrial",3,"RRF",0.666666666666667,1,1
+"valorização do dólar e impacto nas exportações",3,"RRF",0.666666666666667,1,0.80261205935609
+"aumento do preço da gasolina",5,"RRF",0.333333333333333,1,0.673293462442935
+"déficit fiscal e endividamento do governo",5,"RRF",1,1,1
+"queda da atividade industrial",5,"RRF",0.666666666666667,1,1
+"valorização do dólar e impacto nas exportações",5,"RRF",0.666666666666667,1,0.4937009329119

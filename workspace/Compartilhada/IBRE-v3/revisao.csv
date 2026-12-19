@@ -1,0 +1,14 @@
+id,curto,categoria_prevista,auxiliar,revisar
+4,false,Atividade Econômica,Atividade Econômica,false
+16,false,Política Monetária,Contas Públicas,true
+22,false,Setor Externo e Câmbio,Mercado de Trabalho,true
+27,false,Contas Públicas,Inflação,true
+29,false,Mercado de Trabalho,Inflação,true
+31,false,Atividade Econômica,Mercado de Trabalho,true
+33,false,Mercado de Trabalho,Mercado de Trabalho,false
+37,false,Política Monetária,Inflação,true
+41,false,Inflação,Inflação,false
+42,false,Inflação,Mercado de Trabalho,true
+47,true,Setor Externo e Câmbio,Inflação,true
+60,false,Contas Públicas,Inflação,true
+61,false,Setor Externo e Câmbio,Política Monetária,true

@@ -1,0 +1,51 @@
+id,real,svm,lstm
+1,Contas Públicas,Contas Públicas,Inflação
+2,Mercado de Trabalho,Mercado de Trabalho,Setor Externo e Câmbio
+3,Política Monetária,Política Monetária,Política Monetária
+5,Política Monetária,Política Monetária,Política Monetária
+6,Setor Externo e Câmbio,Mercado de Trabalho,Inflação
+7,Setor Externo e Câmbio,Setor Externo e Câmbio,Política Monetária
+8,Inflação,Inflação,Atividade Econômica
+9,Inflação,Inflação,Política Monetária
+10,Mercado de Trabalho,Mercado de Trabalho,Política Monetária
+11,Política Monetária,Contas Públicas,Política Monetária
+12,Política Monetária,Política Monetária,Política Monetária
+13,Política Monetária,Política Monetária,Contas Públicas
+14,Política Monetária,Política Monetária,Inflação
+15,Inflação,Inflação,Inflação
+17,Contas Públicas,Contas Públicas,Setor Externo e Câmbio
+18,Setor Externo e Câmbio,Setor Externo e Câmbio,Contas Públicas
+19,Atividade Econômica,Inflação,Mercado de Trabalho
+20,Inflação,Inflação,Política Monetária
+21,Política Monetária,Inflação,Contas Públicas
+23,Mercado de Trabalho,Inflação,Inflação
+24,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio
+25,Contas Públicas,Contas Públicas,Inflação
+26,Inflação,Inflação,Setor Externo e Câmbio
+28,Mercado de Trabalho,Atividade Econômica,Inflação
+30,Atividade Econômica,Atividade Econômica,Política Monetária
+32,Atividade Econômica,Inflação,Inflação
+34,Atividade Econômica,Atividade Econômica,Inflação
+35,Contas Públicas,Atividade Econômica,Inflação
+36,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio
+38,Setor Externo e Câmbio,Atividade Econômica,Setor Externo e Câmbio
+39,Contas Públicas,Contas Públicas,Política Monetária
+40,Contas Públicas,Contas Públicas,Inflação
+43,Atividade Econômica,Política Monetária,Política Monetária
+44,Atividade Econômica,Setor Externo e Câmbio,Mercado de Trabalho
+45,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio
+46,Política Monetária,Política Monetária,Política Monetária
+48,Atividade Econômica,Mercado de Trabalho,Setor Externo e Câmbio
+49,Mercado de Trabalho,Mercado de Trabalho,Atividade Econômica
+50,Setor Externo e Câmbio,Setor Externo e Câmbio,Contas Públicas
+51,Inflação,Inflação,Inflação
+52,Inflação,Inflação,Política Monetária
+53,Mercado de Trabalho,Mercado de Trabalho,Setor Externo e Câmbio
+54,Contas Públicas,Contas Públicas,Contas Públicas
+55,Atividade Econômica,Inflação,Inflação
+56,Inflação,Inflação,Política Monetária
+57,Contas Públicas,Contas Públicas,Contas Públicas
+58,Inflação,Inflação,Inflação
+59,Atividade Econômica,Atividade Econômica,Atividade Econômica
+62,Mercado de Trabalho,Setor Externo e Câmbio,Setor Externo e Câmbio
+63,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho

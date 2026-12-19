@@ -1,0 +1,49 @@
+consulta,metodo,posicao,id,titulo,score
+déficit fiscal e endividamento do governo,BM25,1,57,Governo bloqueia R$ 15 bilhões do Orçamento para cumprir meta fiscal,6.719313
+déficit fiscal e endividamento do governo,BM25,2,40,"Governo central tem déficit primário de R$ 18,4 bilhões em maio",6.318969
+déficit fiscal e endividamento do governo,BM25,3,60,"Dívida bruta do governo geral sobe para 78,1% do PIB",5.4483
+déficit fiscal e endividamento do governo,E5,1,40,"Governo central tem déficit primário de R$ 18,4 bilhões em maio",0.885852
+déficit fiscal e endividamento do governo,E5,2,60,"Dívida bruta do governo geral sobe para 78,1% do PIB",0.876392
+déficit fiscal e endividamento do governo,E5,3,1,"Despesa com juros da dívida pública chega a 6,2% do PIB em doze meses",0.874184
+déficit fiscal e endividamento do governo,RRF,1,40,"Governo central tem déficit primário de R$ 18,4 bilhões em maio",0.032522
+déficit fiscal e endividamento do governo,RRF,2,60,"Dívida bruta do governo geral sobe para 78,1% do PIB",0.032002
+déficit fiscal e endividamento do governo,RRF,3,57,Governo bloqueia R$ 15 bilhões do Orçamento para cumprir meta fiscal,0.031319
+déficit fiscal e endividamento do governo,Final,1,60,"Dívida bruta do governo geral sobe para 78,1% do PIB",-0.357914
+déficit fiscal e endividamento do governo,Final,2,40,"Governo central tem déficit primário de R$ 18,4 bilhões em maio",-1.296322
+déficit fiscal e endividamento do governo,Final,3,54,Estados e municípios têm superávit primário de R$ 22 bilhões no semestre,-1.888671
+queda da atividade industrial,BM25,1,48,"Produção industrial recua 0,9% em abril e interrompe sequência de altas",5.972194
+queda da atividade industrial,BM25,2,43,"IBC-Br indica expansão de 0,3% da atividade econômica em setembro",4.878099
+queda da atividade industrial,BM25,3,38,Importações de bens de capital caem 5% e refletem juros elevados,4.626422
+queda da atividade industrial,E5,1,48,"Produção industrial recua 0,9% em abril e interrompe sequência de altas",0.906334
+queda da atividade industrial,E5,2,63,"Indústria fecha vagas em dois meses seguidos, mostram dados do Caged",0.894981
+queda da atividade industrial,E5,3,33,"Taxa de desocupação cai para 6,6% no trimestre encerrado em abril",0.866435
+queda da atividade industrial,RRF,1,48,"Produção industrial recua 0,9% em abril e interrompe sequência de altas",0.032787
+queda da atividade industrial,RRF,2,63,"Indústria fecha vagas em dois meses seguidos, mostram dados do Caged",0.031514
+queda da atividade industrial,RRF,3,38,Importações de bens de capital caem 5% e refletem juros elevados,0.031498
+queda da atividade industrial,Final,1,48,"Produção industrial recua 0,9% em abril e interrompe sequência de altas",4.04967
+queda da atividade industrial,Final,2,63,"Indústria fecha vagas em dois meses seguidos, mostram dados do Caged",1.472478
+queda da atividade industrial,Final,3,38,Importações de bens de capital caem 5% e refletem juros elevados,-0.153097
+valorização do dólar e impacto nas exportações,BM25,1,22,"Dólar fecha acima de R$ 5,50 com aversão a risco no exterior",7.457501
+valorização do dólar e impacto nas exportações,BM25,2,9,"Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro",5.318811
+valorização do dólar e impacto nas exportações,BM25,3,47,Nota curta,4.862923
+valorização do dólar e impacto nas exportações,E5,1,22,"Dólar fecha acima de R$ 5,50 com aversão a risco no exterior",0.863208
+valorização do dólar e impacto nas exportações,E5,2,7,Reservas internacionais sobem para US$ 361 bilhões após leilões do Banco Central,0.856489
+valorização do dólar e impacto nas exportações,E5,3,47,Nota curta,0.85609
+valorização do dólar e impacto nas exportações,RRF,1,22,"Dólar fecha acima de R$ 5,50 com aversão a risco no exterior",0.032787
+valorização do dólar e impacto nas exportações,RRF,2,47,Nota curta,0.031746
+valorização do dólar e impacto nas exportações,RRF,3,7,Reservas internacionais sobem para US$ 361 bilhões após leilões do Banco Central,0.031054
+valorização do dólar e impacto nas exportações,Final,1,7,Reservas internacionais sobem para US$ 361 bilhões após leilões do Banco Central,-2.477081
+valorização do dólar e impacto nas exportações,Final,2,22,"Dólar fecha acima de R$ 5,50 com aversão a risco no exterior",-2.752007
+valorização do dólar e impacto nas exportações,Final,3,6,Real tem a maior desvalorização entre moedas emergentes em 2024,-3.994186
+aumento do preço da gasolina,BM25,1,9,"Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro",8.721516
+aumento do preço da gasolina,BM25,2,17,"Gastos com benefícios previdenciários crescem 8,1% e pressionam o teto de gastos",2.556253
+aumento do preço da gasolina,BM25,3,7,Reservas internacionais sobem para US$ 361 bilhões após leilões do Banco Central,2.531588
+aumento do preço da gasolina,E5,1,9,"Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro",0.910892
+aumento do preço da gasolina,E5,2,51,IPC-S acelera na segunda quadrissemana de julho com alta dos alimentos in natura,0.867634
+aumento do preço da gasolina,E5,3,58,Energia elétrica puxa a alta do IPCA-15 de agosto,0.86276
+aumento do preço da gasolina,RRF,1,9,"Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro",0.032787
+aumento do preço da gasolina,RRF,2,17,"Gastos com benefícios previdenciários crescem 8,1% e pressionam o teto de gastos",0.026882
+aumento do preço da gasolina,RRF,3,7,Reservas internacionais sobem para US$ 361 bilhões após leilões do Banco Central,0.02629
+aumento do preço da gasolina,Final,1,9,"Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro",0.792179
+aumento do preço da gasolina,Final,2,14,Boletim Focus: mercado eleva projeção da Selic para o fim de 2025,-3.741236
+aumento do preço da gasolina,Final,3,22,"Dólar fecha acima de R$ 5,50 com aversão a risco no exterior",-4.276422

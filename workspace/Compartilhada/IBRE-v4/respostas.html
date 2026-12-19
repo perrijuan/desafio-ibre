@@ -1,0 +1,70 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IBRE | Respostas do case</title><style>body{margin:auto;padding:4%;max-width:950px;color:#193348;background:#f3f6f9;font:17px/1.6 system-ui}section,header{padding:28px 5%;border-radius:18px;margin-bottom:15px;background:white}header{background:#103349;color:white}header a{color:#9fe4df}h1,h2,h3{line-height:1.2;margin-top:8px}h3{color:#11625d;margin-top:30px}a{color:#086864}li{padding:5px 0}pre{padding:15px;background:#edf3f6;overflow:auto}table{width:100%;border-collapse:collapse}td{padding:9px;border-bottom:1px solid #c9dada}tr:first-child{background:#ebf5f3;font-weight:bold}small{color:#99ded1;letter-spacing:2px}nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px}@media print{section{padding:0}h2,h3{break-after:avoid}}</style><nav><a href="#p1">Limpeza</a><a href="#p2">Embeddings</a><a href="#p3">Consultas</a><a href="#p4">Classificação</a><a href="painel.html">Comparar rankings</a></nav><header><small>FGV IBRE · CIÊNCIA DE DADOS</small>
+<h1>IBRE | Busca e classificação de notícias econômicas</h1>
+<p>Este projeto usa 63 notícias fictícias. Os resultados descrevem o acervo fornecido. <a href="painel.html">Painel local</a> · <a href="ranking.csv">Rankings completos</a> · <a href="previsoes.csv">Previsões</a>.</p>
+</header><section id="p1"><h2>1. O que encontrei e como limpei o acervo?</h2>
+<p>DuckDB verificou IDs, datas, campos nulos e vazios. Há 63 IDs únicos e 13 categorias ausentes. São justamente os casos de previsão. BeautifulSoup remove HTML, scripts, publicidade, créditos e recomendações identificadas. A normalização Unicode e de espaços preserva acentos, negações e valores como 0,9%. Removi ainda cabeçalhos editoriais em texto simples que haviam sobrevivido à primeira limpeza. Polars confere resíduos por expressão regular e sinaliza textos curtos e títulos repetidos.</p>
+<p>Preservei os 63 registros nos <a href="dados/limpas.json">dados tratados</a>. Os pares 9/52 e 32/55 têm títulos repetidos. A busca conserva a primeira ocorrência de cada título, totalizando 61 candidatos. A validação mantém os dois membros de cada par na mesma partição. Esse critério pode juntar matérias diferentes com a mesma manchete. O corpo do ID 47 contém somente “Dólar.”. Consulte <a href="checks.csv">checks.csv</a>.</p>
+</section><section id="p2"><h2>2. Como gerei os embeddings e por que escolhi esse modelo?</h2>
+<p>Usei <a href="https://huggingface.co/intfloat/multilingual-e5-small">multilingual-e5-small</a> com Sentence Transformers em CPU. Ele foi treinado para representar consultas e documentos em vários idiomas. Cada vetor normalizado tem 384 componentes. Uso o prefixo query: para buscas e passage: para título mais corpo. O produto escalar dos vetores normalizados equivale ao cosseno. Os corpos têm mediana de 60 palavras, por isso cada notícia é uma unidade. O pequeno acervo permite busca exata em memória.</p>
+<p>Como comparação, <a href="busca.py">busca.py</a> avalia o <a href="https://huggingface.co/unicamp-dl/ptt5-small-portuguese-vocab">PTT5 Small</a> com média dos estados do encoder via Sentence Transformers e com o primeiro estado do decoder. O encoder também fornece as sequências para a LSTM auxiliar. Os pesos públicos são baixados no primeiro uso. Não há API paga.</p>
+</section><section id="p3"><h2>3. Quais são os três resultados de cada consulta?</h2>
+<p>O BM25 busca coincidência lexical. O E5 recupera por similaridade semântica. A fusão <a href="https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion">RRF</a> soma 1/(60 + posição) de cada ranking, desconsiderando BM25 sem correspondência positiva. Um <a href="https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1">Cross-Encoder mMARCO</a> lê cada par entre a consulta e os 15 melhores candidatos. O quadro abaixo usa seus escores brutos. Quanto maior, melhor dentro da consulta. Valores negativos são possíveis e não representam probabilidades.</p>
+<h3>Déficit fiscal e endividamento do governo</h3>
+<ul>
+<li>60 · −0,357914 · Dívida bruta do governo geral sobe para 78,1% do PIB</li>
+<li>40 · −1,296322 · Governo central tem déficit primário de R$ 18,4 bilhões em maio</li>
+<li>54 · −1,888671 · Estados e municípios têm superávit primário de R$ 22 bilhões no semestre</li>
+</ul>
+<p>O ID 60 é o resultado mais completo. Atribui a alta da dívida ao resultado primário negativo e aos juros nominais. O 40 detalha o déficit do governo central e o 54 contextualiza como o superávit regional compensou parte dele.</p>
+<h3>Queda da atividade industrial</h3>
+<ul>
+<li>48 · 4,049670 · Produção industrial recua 0,9% em abril e interrompe sequência de altas</li>
+<li>63 · 1,472478 · Indústria fecha vagas em dois meses seguidos, mostram dados do Caged</li>
+<li>38 · −0,153097 · Importações de bens de capital caem 5% e refletem juros elevados</li>
+</ul>
+<p>O ID 48 mede diretamente a queda. Emprego industrial e importações de bens de capital são indícios indiretos. O BM25 também trouxe a expansão da atividade no ID 43, que saiu do top 3 final.</p>
+<h3>Valorização do dólar e impacto nas exportações</h3>
+<ul>
+<li>7 · −2,477081 · Reservas internacionais sobem para US$ 361 bilhões após leilões do Banco Central</li>
+<li>22 · −2,752007 · Dólar fecha acima de R$ 5,50 com aversão a risco no exterior</li>
+<li>6 · −3,994186 · Real tem a maior desvalorização entre moedas emergentes em 2024</li>
+</ul>
+<p>É a principal falha. O primeiro resultado discute reservas e os outros dois explicam o câmbio. Nenhum sustenta o efeito sobre as exportações. O ID 6 menciona importações. Em uma próxima versão, separaria câmbio e exportações em duas buscas e verificaria se o texto relaciona os dois aspectos antes de afirmar causalidade.</p>
+<h3>Consulta própria — aumento do preço da gasolina</h3>
+<ul>
+<li>9 · 0,792179 · Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro</li>
+<li>14 · −3,741236 · Boletim Focus — mercado eleva projeção da Selic para o fim de 2025</li>
+<li>22 · −4,276422 · Dólar fecha acima de R$ 5,50 com aversão a risco no exterior</li>
+</ul>
+<p>Escolhi uma consulta com variação de preço e republicação conhecida. O sistema trouxe o ID 9 sem duplicar o 52. Os dois seguintes não respondem diretamente. Em uma aplicação real, permitiria menos de três resultados quando houvesse pouca evidência.</p>
+</section><section id="p4"><h2>4. Como classifiquei as notícias e quanto confio nas previsões?</h2>
+<p>Ajustei o TF-IDF de palavras apenas dentro de cada treino e usei LinearSVC. As quatro partições estratificadas por categoria e agrupadas por título usam semente 42. Cada notícia rotulada tem uma previsão fora do treino. O F1 macro dá o mesmo peso a cada tema. A acurácia mede a fração total de acertos. A comparação usa a mesma divisão para ambos.</p>
+<table>
+<tr><td>Classificador</td><td>F1 macro</td><td>Acertos</td></tr>
+<tr><td>TF-IDF e LinearSVC</td><td>68,57%</td><td>35/50</td></tr>
+<tr><td>Encoder PTT5 e LSTM com camadas densas</td><td>34,14%</td><td>18/50</td></tr>
+</table>
+<p>Política Monetária teve 7 acertos em 8. Atividade Econômica teve apenas 2 em 9 e três foram classificadas como Inflação, entre elas a confiança industrial do ID 19. O ID 8 ilustra o erro inverso. <a href="estatisticas/erros_svm.csv">Erros individuais</a> · <a href="estatisticas/confusao_svm.csv">Matriz de confusão</a>.</p>
+<p>Reajustei o SVM nos 50 rótulos para prever os outros 13. O arquivo <a href="previsoes.csv">previsoes.csv</a> contém id e categoria_prevista. O tema Setor Externo e Câmbio recebeu três previsões e cada outro tema recebeu duas. A amostra é pequena e os 13 casos não têm gabarito. A confiança é limitada, sobretudo no 47, atribuído a câmbio com apenas uma palavra no corpo. Dez casos receberam alerta por texto curto ou divergência com a LSTM. A discordância não comprova erro.</p>
+</section><section id="p5"><h2>Avaliação adicional com juiz local</h2>
+<p>Qwen2.5 3B avaliou os mesmos 22 pares com 3 e 5 exemplos sintéticos. Em cada prompt, considerei relevantes notas 2 ou 3. As 48 posições dos quatro métodos foram avaliadas com 44 julgamentos únicos. Consulte o <a href="painel.html">painel</a> e as <a href="divergencias.csv">12 divergências</a>.</p>
+<table>
+<tr><td>Método</td><td>P@3 com 3 exemplos</td><td>P@3 com 5 exemplos</td><td>nDCG@3 com 3</td><td>nDCG@3 com 5</td></tr>
+<tr><td>BM25</td><td>50,0%</td><td>50,0%</td><td>0,747</td><td>0,734</td></tr>
+<tr><td>E5</td><td>66,7%</td><td>75,0%</td><td>0,961</td><td>0,880</td></tr>
+<tr><td>RRF</td><td>66,7%</td><td>66,7%</td><td>0,907</td><td>0,792</td></tr>
+<tr><td>Final com mMARCO</td><td>75,0%</td><td>66,7%</td><td>0,957</td><td>0,854</td></tr>
+</table>
+<p>A melhor P@3 alternou entre o reordenador e o E5 quando mudaram os exemplos. O E5 obteve o maior nDCG@3 nas duas rodadas. O MRR@3 foi 1 em todas as combinações e não diferenciou os métodos. Para uma versão enxuta, eu começaria pelo E5 e validaria os ganhos do reordenador com mais consultas e julgamentos humanos.</p>
+<p>As duas rodadas deram a mesma nota em apenas 10 dos 22 pares. No ID 48, a nota passou de 2 para 3 apesar de a queda industrial estar explícita. Para a gasolina, o juiz com 3 exemplos afirmou que a matéria 9 não especificava o produto, embora ela informe alta de 1,8% nos postos. Para a pergunta cambial, os dois prompts atribuíram nota 2 ao ID 7, confundindo valorização de ativos com valorização do dólar. A concordância também pode reproduzir um erro. Não há gabarito humano nem evidência para tratar uma configuração como definitivamente superior.</p>
+</section><section id="p6"><h2>Como reproduzir</h2>
+<p>No diretório do projeto, use Python 3.14 em ambiente virtual com as dependências de requirements.txt. A primeira execução precisa de internet para os pesos. Os quatro passos obrigatórios rodam sem Ollama, navegador ou R.</p>
+<pre>
+python -m pip install -r requirements.txt
+python busca.py
+python recuperar.py
+python painel.py --sem-juiz
+</pre>
+<p>Para uma quinta consulta, execute por exemplo `python recuperar.py &quot;juros e crédito&quot;`. Regenere a avaliação para o novo ranking. Os comentários de leitura editorial correspondem às quatro consultas originais. Para estatísticas da classificação, instale R com jsonlite e rode `Rscript analise.R`. Veja a extensão opcional em <a href="AVALIACAO.md">AVALIACAO.md</a>.</p>
+</section></html>

@@ -1,0 +1,10 @@
+**/__pycache__/
+*.py[cod]
+.env
+.env.*
+workspace/ptt5/
+workspace/modelos/
+workspace/chrome-headless-shell.zip
+workspace/chromedriver.zip
+**/.cache/
+**/.venv/

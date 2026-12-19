@@ -1,0 +1,13 @@
+FROM lscr.io/linuxserver/webtop:ubuntu-mate@sha256:3c866f6d9ea190368c2a555d14bb53589e394b102e64bd923acda934892e06b8
+
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl git python3-venv r-base-core r-cran-jsonlite \
+ && rm -rf /var/lib/apt/lists/* \
+ && python3 -m venv /opt/ibre
+
+COPY requirements.txt /opt/ibre/requirements.txt
+RUN /opt/ibre/bin/python -m pip install --no-cache-dir \
+      --extra-index-url https://download.pytorch.org/whl/cpu 'torch==2.12.1+cpu' \
+ && /opt/ibre/bin/python -m pip install --no-cache-dir -r /opt/ibre/requirements.txt \
+ && /opt/ibre/bin/python -m pip check
+ENV PATH="/opt/ibre/bin:${PATH}"

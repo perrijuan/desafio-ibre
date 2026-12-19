@@ -1,0 +1,14 @@
+id,titulo,svm,mlp,curto,apoio_mlp,margem,prioridade,revisar
+47,Nota curta,Setor Externo e Câmbio,Setor Externo e Câmbio,True,0.25327932289348015,0.1045920821127459,1,True
+31,"Confiança do comércio cai pelo segundo mês seguido, aponta sondagem",Atividade Econômica,Atividade Econômica,False,0.3004801351711548,0.025903264023991623,2,True
+4,"Vendas no varejo avançam 0,7% em julho com impulso do comércio de supermercados",Atividade Econômica,Atividade Econômica,False,0.3190608776580914,0.14442813785001618,3,True
+61,Banco Central faz leilão de linha de US$ 2 bilhões para conter volatilidade do câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,False,0.5426345223829251,0.15931830896343308,4,False
+33,"Taxa de desocupação cai para 6,6% no trimestre encerrado em abril",Mercado de Trabalho,Mercado de Trabalho,False,0.5434365258397602,0.15215826610601513,5,False
+42,IPA agropecuário recua e reduz pressão sobre os preços ao consumidor,Inflação,Inflação,False,0.6097315721179725,0.48692147877688974,6,False
+41,"INCC-M sobe 0,62% e custo da construção reflete reajuste da mão de obra",Inflação,Inflação,False,0.6151407798932562,0.43425712207489886,7,False
+27,Tesouro capta R$ 31 bilhões em leilão de títulos públicos com alta nas taxas,Contas Públicas,Contas Públicas,False,0.6200463274548483,0.43454388058564497,8,False
+22,"Dólar fecha acima de R$ 5,50 com aversão a risco no exterior",Setor Externo e Câmbio,Setor Externo e Câmbio,False,0.7017901836624096,0.5678485714862495,9,False
+29,"Número de trabalhadores por aplicativo passa de 1,7 milhão, aponta IBGE",Mercado de Trabalho,Mercado de Trabalho,False,0.7184419726769264,0.5684271343929859,10,False
+60,"Dívida bruta do governo geral sobe para 78,1% do PIB",Contas Públicas,Contas Públicas,False,0.763935983329593,0.5672759650912375,11,False
+37,Fed mantém juros nos EUA e Copom avalia impacto sobre a política monetária brasileira,Política Monetária,Política Monetária,False,0.8828027713761426,0.8223762888765959,12,False
+16,Juros futuros sobem após fala de dirigente do Banco Central,Política Monetária,Política Monetária,False,0.8971228008617204,0.934709839635292,13,False
