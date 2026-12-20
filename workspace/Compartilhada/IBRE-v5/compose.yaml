@@ -1,0 +1,14 @@
+services:
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pipeline-ibre-busca-semantica:local
+    environment:
+      HF_HOME: /cache/huggingface
+      HOME: /tmp
+    volumes:
+      - ./cache:/cache
+      - ./dados:/app/dados
+      - ./indice:/app/indice
+      - ./resultados:/app/resultados

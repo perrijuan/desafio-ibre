@@ -1,0 +1,51 @@
+id,fold,real,dummy_frequente,tfidf_palavras_base,tfidf_palavras_otimizado,tfidf_palavras_logreg,tfidf_char_svc,tfidf_char_logreg,bonus_e5_svc
+1,3,Contas Públicas,Atividade Econômica,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas
+2,3,Mercado de Trabalho,Atividade Econômica,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho
+3,3,Política Monetária,Atividade Econômica,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Política Monetária
+5,2,Política Monetária,Atividade Econômica,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Política Monetária
+6,3,Setor Externo e Câmbio,Atividade Econômica,Mercado de Trabalho,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Política Monetária
+7,2,Setor Externo e Câmbio,Atividade Econômica,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio
+8,3,Inflação,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Inflação
+9,2,Inflação,Atividade Econômica,Inflação,Inflação,Inflação,Inflação,Inflação,Inflação
+10,2,Mercado de Trabalho,Atividade Econômica,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho
+11,4,Política Monetária,Atividade Econômica,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Política Monetária
+12,3,Política Monetária,Atividade Econômica,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Política Monetária
+13,4,Política Monetária,Atividade Econômica,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Política Monetária
+14,1,Política Monetária,Atividade Econômica,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Política Monetária
+15,1,Inflação,Atividade Econômica,Inflação,Inflação,Inflação,Inflação,Inflação,Inflação
+17,3,Contas Públicas,Atividade Econômica,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas
+18,4,Setor Externo e Câmbio,Atividade Econômica,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio
+19,4,Atividade Econômica,Atividade Econômica,Inflação,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica
+20,3,Inflação,Atividade Econômica,Inflação,Inflação,Inflação,Inflação,Inflação,Inflação
+21,1,Política Monetária,Atividade Econômica,Inflação,Política Monetária,Inflação,Política Monetária,Política Monetária,Setor Externo e Câmbio
+23,3,Mercado de Trabalho,Atividade Econômica,Inflação,Inflação,Inflação,Inflação,Mercado de Trabalho,Mercado de Trabalho
+24,4,Setor Externo e Câmbio,Atividade Econômica,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio
+25,4,Contas Públicas,Atividade Econômica,Setor Externo e Câmbio,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas
+26,4,Inflação,Atividade Econômica,Inflação,Inflação,Inflação,Inflação,Inflação,Inflação
+28,1,Mercado de Trabalho,Atividade Econômica,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho
+30,2,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica
+32,1,Atividade Econômica,Atividade Econômica,Inflação,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Mercado de Trabalho
+34,3,Atividade Econômica,Atividade Econômica,Contas Públicas,Atividade Econômica,Atividade Econômica,Contas Públicas,Contas Públicas,Atividade Econômica
+35,4,Contas Públicas,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Política Monetária
+36,2,Setor Externo e Câmbio,Atividade Econômica,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio
+38,3,Setor Externo e Câmbio,Atividade Econômica,Política Monetária,Atividade Econômica,Atividade Econômica,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio
+39,1,Contas Públicas,Atividade Econômica,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas,Política Monetária
+40,1,Contas Públicas,Atividade Econômica,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas
+43,2,Atividade Econômica,Atividade Econômica,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Inflação
+44,4,Atividade Econômica,Atividade Econômica,Setor Externo e Câmbio,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica
+45,1,Setor Externo e Câmbio,Atividade Econômica,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio
+46,2,Política Monetária,Atividade Econômica,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Política Monetária,Política Monetária
+48,3,Atividade Econômica,Atividade Econômica,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho
+49,4,Mercado de Trabalho,Atividade Econômica,Mercado de Trabalho,Mercado de Trabalho,Atividade Econômica,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho
+50,1,Setor Externo e Câmbio,Atividade Econômica,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Setor Externo e Câmbio,Contas Públicas
+51,4,Inflação,Atividade Econômica,Inflação,Inflação,Inflação,Inflação,Inflação,Inflação
+52,2,Inflação,Atividade Econômica,Inflação,Inflação,Inflação,Inflação,Inflação,Inflação
+53,2,Mercado de Trabalho,Atividade Econômica,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho
+54,2,Contas Públicas,Atividade Econômica,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas
+55,1,Atividade Econômica,Atividade Econômica,Inflação,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Mercado de Trabalho
+56,3,Inflação,Atividade Econômica,Inflação,Inflação,Inflação,Inflação,Inflação,Inflação
+57,2,Contas Públicas,Atividade Econômica,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas,Contas Públicas
+58,1,Inflação,Atividade Econômica,Inflação,Inflação,Inflação,Inflação,Inflação,Inflação
+59,3,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica,Atividade Econômica
+62,4,Mercado de Trabalho,Atividade Econômica,Setor Externo e Câmbio,Mercado de Trabalho,Atividade Econômica,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho
+63,1,Mercado de Trabalho,Atividade Econômica,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho,Mercado de Trabalho

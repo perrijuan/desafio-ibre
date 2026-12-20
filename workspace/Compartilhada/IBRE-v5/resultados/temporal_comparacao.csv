@@ -1,0 +1,6 @@
+modelo,avaliados_futuro,acertos,acuracia,f1_macro
+TLSTM_Temporal,24,18,0.75,0.7569
+LSTM_Padrao_Temporal,24,19,0.7917,0.7938
+Ablacao_Janela1_E5,24,18,0.75,0.7484
+LinearSVC_Estatico_E5,24,16,0.6667,0.6599
+LinearSVC_Estatico_TFIDF,24,17,0.7083,0.7028
