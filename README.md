@@ -286,10 +286,12 @@ O objetivo não é cobertura de linhas, mas proteger os **invariantes em que um 
 
 ### O que melhoraríamos com mais tempo
 
-1. **Gabarito graduado para busca:** construir julgamentos humanos em escala 0–3 para as consultas e medir P@3 e nDCG@3 sem viés de autoavaliação — hoje a avaliação da busca é apenas qualitativa. Uma extensão natural seria explorar um **LLM-as-judge** local para escalar os julgamentos de relevância, mas somente depois de calibrar a concordância (ex.: kappa com pesos quadráticos) contra o gabarito humano — um juiz não calibrado adiciona ruído de medição em vez de removê-lo.
-2. **Política de abstenção na busca:** calibrar limiar de score ou gap relativo para retornar menos de 3 artigos quando não houver evidência no corpus, em vez de forçar o top-3.
-3. **Decomposição de consultas compostas:** tratar consultas multi-aspecto (ex.: dólar *e* exportações) com *query decomposition* + fusão de resultados por aspecto.
-4. **Dados reais para o estudo temporal:** reavaliar a T-LSTM em um fluxo real do IBRE com sazonalidade e clusters de agenda (semana do Copom, divulgações encadeadas de IGP-M/IPCA/INCC), onde a hipótese de dependência temporal é testável de fato.
+1. **Gabarito graduado para busca:** construir julgamentos humanos em escala 0–3 para as consultas e medir P@3 e nDCG@3 sem viés de autoavaliação — hoje a avaliação da busca é apenas qualitativa.
+2. **Juiz LLM afinado com QLoRA em dados nacionais:** a ideia de um **LLM-as-judge** só é defensável com um modelo calibrado. O caminho seria aplicar **QLoRA** (Dettmers et al., NeurIPS 2023 — adaptadores LoRA sobre um modelo congelado quantizado em 4-bit NF4, viável em GPU de consumidor) sobre um LLM local pequeno, treinando-o em julgamentos de relevância em português: os **triplos do mMARCO-PT** (Bonifacio et al., 2021 — versão PT-BR do MS MARCO com pares consulta/passagem relevante/não relevante) fornecem supervisão fraca em escala, refinada pelo gabarito humano graduado do item 1. Duas ressalvas honestas: (a) o fine-tuning melhora a **estabilidade** do juiz, mas não dispensa a validação por kappa quadrático contra o humano; (b) relaxa a restrição CPU-only do pipeline — aceitável por ser trabalho futuro, não requisito de reprodução.
+3. **Camada gerativa (RAG) sobre o motor de busca:** o pipeline atual termina na recuperação; a extensão natural é adicionar geração condicionada aos documentos recuperados (Lewis et al., NeurIPS 2020) — o `E5_FAISS` como *retriever* e um LLM local como gerador com citação obrigatória ao `id` da notícia. O juiz afinado do item 2 pode ser reutilizado como **verificador de fidelidade** (*faithfulness*) das respostas geradas contra o corpus.
+4. **Política de abstenção na busca:** calibrar limiar de score ou gap relativo para retornar menos de 3 artigos quando não houver evidência no corpus, em vez de forçar o top-3.
+5. **Decomposição de consultas compostas:** tratar consultas multi-aspecto (ex.: dólar *e* exportações) com *query decomposition* + fusão de resultados por aspecto.
+6. **Dados reais para o estudo temporal:** reavaliar a T-LSTM em um fluxo real do IBRE com sazonalidade e clusters de agenda (semana do Copom, divulgações encadeadas de IGP-M/IPCA/INCC), onde a hipótese de dependência temporal é testável de fato.
 
 ---
 
@@ -337,6 +339,9 @@ pipeline-ibge-busca-semanatica/
 - **Cormack, G. V., Clarke, C. L. A., & Buettcher, S. (2009).** *Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods*. SIGIR '09 — fórmula do `Hibrido_RRF` com $k = 60$.
 - **Wang, L., et al. (2022).** *Text Embeddings by Weakly-Supervised Contrastive Pre-training* (família E5). arXiv:2212.03533 — fundamentação do modelo de embeddings.
 - **Robertson, S., & Zaragoza, H. (2009).** *The Probabilistic Relevance Framework: BM25 and Beyond*. FnTIR 3(4) — base do comparativo lexical `BM25_Limpo`.
+- **Dettmers, T., et al. (2023).** *QLoRA: Efficient Finetuning of Quantized LLMs*. NeurIPS 36. arXiv:2305.14314 — referência para o trabalho futuro de afinação local do juiz LLM.
+- **Bonifacio, L. H., Campiotti, I., Lotufo, R., & Nogueira, R. (2021).** *mMARCO: A Multilingual Version of the MS MARCO Passage Ranking Dataset*. arXiv:2108.13897 — fonte de triplos de relevância em português para o fine-tuning do juiz.
+- **Lewis, P., et al. (2020).** *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*. NeurIPS 33. arXiv:2005.11401 — referência para a extensão gerativa (RAG) sobre o motor de busca.
 
 ### Documentação e tutoriais de referência
 
