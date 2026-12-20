@@ -1,0 +1,28 @@
+{
+  "total_noticias": 63,
+  "data_inicio": "2024-03-20",
+  "data_fim": "2024-12-03",
+  "amplitude_dias": 258,
+  "delta_t_min_dias": 0,
+  "delta_t_mediana_dias": 3.0,
+  "delta_t_media_dias": 4.16,
+  "delta_t_max_dias": 21,
+  "pares_mesmo_dia": 9,
+  "baseline_aleatorio_lag1": 0.1667,
+  "autocorrelacao_rotulados_50": {
+    "n_artigos": 50,
+    "transicoes": 49,
+    "lag1_mesma_classe": 6,
+    "lag1_taxa": 0.1224,
+    "presente_nos_3_anteriores": 11,
+    "janela3_taxa": 0.2245
+  },
+  "autocorrelacao_unicos_48": {
+    "n_artigos": 48,
+    "transicoes": 47,
+    "lag1_mesma_classe": 4,
+    "lag1_taxa": 0.0851,
+    "presente_nos_3_anteriores": 10,
+    "janela3_taxa": 0.2128
+  }
+}

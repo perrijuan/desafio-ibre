@@ -1,0 +1,37 @@
+consulta,metodo,posicao,id,titulo,data,categoria,score
+déficit fiscal e endividamento do governo,E5_FAISS,1,40,"Governo central tem déficit primário de R$ 18,4 bilhões em maio",2024-06-27,Contas Públicas,0.885852
+déficit fiscal e endividamento do governo,E5_FAISS,2,60,"Dívida bruta do governo geral sobe para 78,1% do PIB",2024-10-31,,0.876392
+déficit fiscal e endividamento do governo,E5_FAISS,3,1,"Despesa com juros da dívida pública chega a 6,2% do PIB em doze meses",2024-11-01,Contas Públicas,0.874184
+déficit fiscal e endividamento do governo,BM25_Limpo,1,57,Governo bloqueia R$ 15 bilhões do Orçamento para cumprir meta fiscal,2024-07-22,Contas Públicas,6.52279
+déficit fiscal e endividamento do governo,BM25_Limpo,2,40,"Governo central tem déficit primário de R$ 18,4 bilhões em maio",2024-06-27,Contas Públicas,6.216682
+déficit fiscal e endividamento do governo,BM25_Limpo,3,39,"Projeção de déficit primário para 2025 sobe para 0,7% do PIB, mostra consenso de mercado",2024-10-17,Contas Públicas,5.495443
+déficit fiscal e endividamento do governo,Hibrido_RRF,1,40,"Governo central tem déficit primário de R$ 18,4 bilhões em maio",2024-06-27,Contas Públicas,0.032522
+déficit fiscal e endividamento do governo,Hibrido_RRF,2,60,"Dívida bruta do governo geral sobe para 78,1% do PIB",2024-10-31,,0.031754
+déficit fiscal e endividamento do governo,Hibrido_RRF,3,39,"Projeção de déficit primário para 2025 sobe para 0,7% do PIB, mostra consenso de mercado",2024-10-17,Contas Públicas,0.031498
+queda da atividade industrial,E5_FAISS,1,48,"Produção industrial recua 0,9% em abril e interrompe sequência de altas",2024-06-05,Atividade Econômica,0.906333
+queda da atividade industrial,E5_FAISS,2,63,"Indústria fecha vagas em dois meses seguidos, mostram dados do Caged",2024-09-30,Mercado de Trabalho,0.894981
+queda da atividade industrial,E5_FAISS,3,33,"Taxa de desocupação cai para 6,6% no trimestre encerrado em abril",2024-05-31,,0.866435
+queda da atividade industrial,BM25_Limpo,1,48,"Produção industrial recua 0,9% em abril e interrompe sequência de altas",2024-06-05,Atividade Econômica,6.045717
+queda da atividade industrial,BM25_Limpo,2,43,"IBC-Br indica expansão de 0,3% da atividade econômica em setembro",2024-11-18,Atividade Econômica,4.809699
+queda da atividade industrial,BM25_Limpo,3,38,Importações de bens de capital caem 5% e refletem juros elevados,2024-11-05,Setor Externo e Câmbio,4.791904
+queda da atividade industrial,Hibrido_RRF,1,48,"Produção industrial recua 0,9% em abril e interrompe sequência de altas",2024-06-05,Atividade Econômica,0.032787
+queda da atividade industrial,Hibrido_RRF,2,63,"Indústria fecha vagas em dois meses seguidos, mostram dados do Caged",2024-09-30,Mercado de Trabalho,0.031514
+queda da atividade industrial,Hibrido_RRF,3,38,Importações de bens de capital caem 5% e refletem juros elevados,2024-11-05,Setor Externo e Câmbio,0.031498
+valorização do dólar e impacto nas exportações,E5_FAISS,1,22,"Dólar fecha acima de R$ 5,50 com aversão a risco no exterior",2024-07-26,,0.863208
+valorização do dólar e impacto nas exportações,E5_FAISS,2,7,Reservas internacionais sobem para US$ 361 bilhões após leilões do Banco Central,2024-08-05,Setor Externo e Câmbio,0.856489
+valorização do dólar e impacto nas exportações,E5_FAISS,3,24,"Balança comercial tem superávit de US$ 8,3 bilhões em agosto",2024-09-04,Setor Externo e Câmbio,0.855934
+valorização do dólar e impacto nas exportações,BM25_Limpo,1,22,"Dólar fecha acima de R$ 5,50 com aversão a risco no exterior",2024-07-26,,7.615171
+valorização do dólar e impacto nas exportações,BM25_Limpo,2,18,Exportações de petróleo batem recorde e ampliam presença do Brasil no mercado global,2024-10-07,Setor Externo e Câmbio,4.731554
+valorização do dólar e impacto nas exportações,BM25_Limpo,3,6,Real tem a maior desvalorização entre moedas emergentes em 2024,2024-11-14,Setor Externo e Câmbio,2.975306
+valorização do dólar e impacto nas exportações,Hibrido_RRF,1,22,"Dólar fecha acima de R$ 5,50 com aversão a risco no exterior",2024-07-26,,0.032787
+valorização do dólar e impacto nas exportações,Hibrido_RRF,2,7,Reservas internacionais sobem para US$ 361 bilhões após leilões do Banco Central,2024-08-05,Setor Externo e Câmbio,0.032002
+valorização do dólar e impacto nas exportações,Hibrido_RRF,3,6,Real tem a maior desvalorização entre moedas emergentes em 2024,2024-11-14,Setor Externo e Câmbio,0.031025
+aumento do preço da gasolina,E5_FAISS,1,9,"Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro",2024-11-06,Inflação,0.910892
+aumento do preço da gasolina,E5_FAISS,2,51,IPC-S acelera na segunda quadrissemana de julho com alta dos alimentos in natura,2024-07-16,Inflação,0.867634
+aumento do preço da gasolina,E5_FAISS,3,58,Energia elétrica puxa a alta do IPCA-15 de agosto,2024-08-27,Inflação,0.86276
+aumento do preço da gasolina,BM25_Limpo,1,9,"Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro",2024-11-06,Inflação,9.048992
+aumento do preço da gasolina,BM25_Limpo,2,17,"Gastos com benefícios previdenciários crescem 8,1% e pressionam o teto de gastos",2024-09-26,Contas Públicas,2.567879
+aumento do preço da gasolina,BM25_Limpo,3,1,"Despesa com juros da dívida pública chega a 6,2% do PIB em doze meses",2024-11-01,Contas Públicas,2.540503
+aumento do preço da gasolina,Hibrido_RRF,1,9,"Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro",2024-11-06,Inflação,0.032787
+aumento do preço da gasolina,Hibrido_RRF,2,17,"Gastos com benefícios previdenciários crescem 8,1% e pressionam o teto de gastos",2024-09-26,Contas Públicas,0.026999
+aumento do preço da gasolina,Hibrido_RRF,3,7,Reservas internacionais sobem para US$ 361 bilhões após leilões do Banco Central,2024-08-05,Setor Externo e Câmbio,0.026151

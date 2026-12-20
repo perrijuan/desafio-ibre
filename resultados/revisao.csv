@@ -1,0 +1,14 @@
+id,data,titulo,curto,categoria_prevista,margem_svc,previsao_e5,divergiu_e5,revisar
+4,2024-09-12,"Vendas no varejo avançam 0,7% em julho com impulso do comércio de supermercados",False,Atividade Econômica,0.0941,Atividade Econômica,False,True
+16,2024-09-10,Juros futuros sobem após fala de dirigente do Banco Central,False,Política Monetária,0.8917,Política Monetária,False,False
+22,2024-07-26,"Dólar fecha acima de R$ 5,50 com aversão a risco no exterior",False,Setor Externo e Câmbio,0.6244,Setor Externo e Câmbio,False,False
+27,2024-11-20,Tesouro capta R$ 31 bilhões em leilão de títulos públicos com alta nas taxas,False,Contas Públicas,0.5867,Contas Públicas,False,False
+29,2024-11-08,"Número de trabalhadores por aplicativo passa de 1,7 milhão, aponta IBGE",False,Mercado de Trabalho,0.9003,Mercado de Trabalho,False,False
+31,2024-11-27,"Confiança do comércio cai pelo segundo mês seguido, aponta sondagem",False,Inflação,0.1002,Inflação,False,True
+33,2024-05-31,"Taxa de desocupação cai para 6,6% no trimestre encerrado em abril",False,Mercado de Trabalho,0.492,Mercado de Trabalho,False,False
+37,2024-05-01,Fed mantém juros nos EUA e Copom avalia impacto sobre a política monetária brasileira,False,Política Monetária,0.6866,Política Monetária,False,False
+41,2024-07-26,"INCC-M sobe 0,62% e custo da construção reflete reajuste da mão de obra",False,Inflação,0.4822,Inflação,False,False
+42,2024-08-30,IPA agropecuário recua e reduz pressão sobre os preços ao consumidor,False,Inflação,0.5527,Inflação,False,False
+47,2024-08-01,Nota curta,True,Setor Externo e Câmbio,0.1418,Política Monetária,True,True
+60,2024-10-31,"Dívida bruta do governo geral sobe para 78,1% do PIB",False,Contas Públicas,0.4908,Contas Públicas,False,False
+61,2024-12-03,Banco Central faz leilão de linha de US$ 2 bilhões para conter volatilidade do câmbio,False,Setor Externo e Câmbio,0.0891,Política Monetária,True,True
