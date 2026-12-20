@@ -26,6 +26,29 @@ dados/noticias_brutas.json (63 notícias)
         └──► [Estudo Temporal: src/lstm_temporal.py] ──► T-LSTM vs LSTM vs Ablação (docs/lstm_contexto_temporal.md)
 ```
 
+```mermaid
+flowchart TD
+    A["dados/noticias_brutas.json<br/>63 notícias brutas (HTML, ruído editorial)"] --> B["<b>Etapa 1 — src/limpeza.py</b><br/>validação de esquema, BeautifulSoup,<br/>normalização Unicode/NFC"]
+    B --> C["dados/noticias_limpas.json<br/>63 notícias limpas"]
+    B --> D["resultados/checks.csv<br/>flags de auditoria: duplicatas,<br/>texto curto, erros de formato"]
+
+    C --> E["<b>Etapa 2 (offline) — src/indexar.py</b><br/>multilingual-e5-small, prefixo passage:<br/>deduplicação + filtro de texto curto → 60 docs"]
+    E --> F["indice/noticias.faiss<br/>IndexIDMap(IndexFlatIP 384)"]
+    E --> G["indice/metadados.json<br/>indice/embeddings_e5.npz"]
+
+    F --> H["<b>Etapa 3 (online) — src/buscar.py</b><br/>carrega índice salvo, sem reindexar"]
+    G --> H
+    H --> I["E5_FAISS (cosseno) · BM25_Limpo · Hibrido_RRF"]
+    I --> J["resultados/ranking.csv<br/>top-3 por consulta com score"]
+
+    C --> K["<b>Etapa 4 — src/classificar.py</b><br/>TF-IDF char_wb 3–5 + LinearSVC<br/>StratifiedGroupKFold × 4 · 30 sementes"]
+    K --> L["previsoes.csv<br/>13 IDs sem categoria"]
+    K --> M["resultados/<br/>validacao · metricas · erros · revisao"]
+
+    C --> N["<b>Estudo temporal — src/lstm_temporal.py</b><br/>TimeAwareLSTMCell, walk-forward causal,<br/>ablação sem histórico"]
+    N --> O["resultados/temporal_*.csv<br/>docs/lstm_contexto_temporal.md"]
+```
+
 ---
 
 ## Como Reproduzir
@@ -220,26 +243,53 @@ Reajustado nos 50 artigos rotulados, o `tfidf_char_svc` gerou as 13 previsões e
 ### Bônus: exploração de representações alternativas e estudo temporal (T-LSTM)
 
 1. **Embeddings E5 (`bonus_e5_svc`):** alcançou o maior F1 macro médio em 30 sementes (`82,42% ± 3,51%`), embora com 50 rótulos a diferença para `tfidf_char_svc` (`80,66% ± 3,28%`) esteja dentro de 1 desvio-padrão — não há base estatística para declarar superioridade definitiva.
-2. **Contexto temporal com Time-Aware LSTM (`src/lstm_temporal.py`):** implementamos a célula T-LSTM (Baytas et al., KDD 2017) com decaimento $g(\Delta t) = 1 / \ln(e + \Delta t)$ e validação walk-forward causal (24 notícias futuras). A análise completa, com equações, referências e teste de ablação (`Ablacao_Janela1_E5`), está em **[`docs/lstm_contexto_temporal.md`](docs/lstm_contexto_temporal.md)**. O resultado principal é honesto e instrutivo: no acervo sintético (autocorrelação lag-1 de apenas `8,51%`, abaixo do acaso de `16,67%`), a T-LSTM (`75,69%` F1, 18/24) empatou em acurácia com a ablação sem histórico (`74,84%` F1, 18/24), mostrando que o ganho frente ao `LinearSVC` veio da projeção neural sobre E5, não da dependência temporal.
+2. **Contexto temporal com Time-Aware LSTM (`src/lstm_temporal.py`):** partimos da constatação de que a LSTM clássica (Hochreiter & Schmidhuber, 1997; portão de esquecimento de Gers et al., 2000) assume intervalo constante entre passos — inadequado para um fluxo de notícias com $\Delta t$ entre 0 e 21 dias. Esboçamos três linhas da literatura para tempo irregular antes de implementar: **T-LSTM** (Baytas et al., KDD 2017), que decompõe $c_{t-1}$ em memória de curto e de longo prazo e aplica decaimento $g(\Delta t) = 1 / \ln(e + \Delta t)$ apenas ao componente de curto prazo; **Time-LSTM** (Zhu et al., IJCAI 2017), com portões temporais $T_1, T_2$ próprios; e **Phased LSTM** (Neil et al., NeurIPS 2016), com portão oscilatório parametrizado por período e fase. Optamos pela T-LSTM por oferecer controle explícito e minimalista do esquecimento em um fluxo curto de eventos. A validação é **walk-forward estritamente causal** (3 blocos expansivos, 24 notícias futuras) com a ablação `Ablacao_Janela1_E5` (mesma arquitetura, janela $W = 1$, sem histórico). O resultado principal é honesto e instrutivo: no acervo sintético (autocorrelação lag-1 de apenas `8,51%`, abaixo do acaso de `16,67%`), a T-LSTM (`75,69%` F1, 18/24) empatou em acurácia com a ablação sem histórico (`74,84%` F1, 18/24), mostrando que o ganho frente ao `LinearSVC` veio da projeção neural sobre E5, não da dependência temporal. Fundamentação completa, equações, comparação das três arquiteturas e análise por bloco em **[`docs/lstm_contexto_temporal.md`](docs/lstm_contexto_temporal.md)**.
 
 ---
 
 ## Testes Unitários (`tests/`)
 
-A suíte `pytest` executa **38 testes** determinísticos em ~26 segundos sem necessidade de baixar pesos do Hugging Face (via injeção de `FakeEncoder` e embeddings sintéticos):
+### Estratégia de testes
 
-- `tests/test_limpeza.py`: remoção de HTML/scripts/comentários/rodapés, preservação de números/negações/links editoriais, 7 formatos de prefixo editorial, ID 47, validação de esquema e checagem integral no dataset oficial (63 registros).
-- `tests/test_indexar_e_buscar.py`: normalização L2, deduplicação por `(titulo, texto)`, filtro de texto curto, preservação de IDs reais no FAISS, remoção de stopwords no BM25, fórmula RRF e fluxo ponta a ponta offline/online.
-- `tests/test_classificar.py`: ausência de vazamento de grupos no `StratifiedGroupKFold`, cálculo de margens do `LinearSVC`, validação de todas as saídas CSV e sinalização do ID 47.
-- `tests/test_lstm_temporal.py`: monotonicidade do decaimento temporal $g(\Delta t)$, sensibilidade da célula `TimeAwareLSTMCell` a $\Delta t$, *forward/backward* com e sem decaimento, causalidade estrita das janelas e diagnóstico temporal no corpus oficial.
+A suíte `pytest` executa **38 casos de teste** (25 funções parametrizadas) de forma **determinística em ~26 segundos**, inteiramente em CPU e **sem baixar pesos do Hugging Face nem depender de rede**. Dois mecanismos tornam isso possível:
+
+- **`FakeEncoder` injetável:** o `SentenceTransformer` real é substituído por um encoder determinístico que gera embeddings sintéticos reproduzíveis, permitindo testar indexação FAISS, busca e o classificador bônus de ponta a ponta sem o modelo de ~470 MB.
+- **Corpus oficial como oráculo:** além de fixtures sintéticas, cada módulo é exercitado contra o `dados/noticias_brutas.json` real (63 registros), garantindo que o pipeline íntegro roda sobre o acervo verdadeiro do desafio.
+
+O objetivo não é cobertura de linhas, mas proteger os **invariantes em que um erro silencioso contaminaria os resultados reportados**: vazamento entre treino e validação, quebra de causalidade temporal, perda de IDs reais no índice vetorial e contratos dos arquivos entregáveis.
+
+### O que é testado em cada módulo
+
+- `tests/test_limpeza.py` **(9 funções):** remoção de HTML/scripts/comentários/rodapés; preservação de números, negações e texto de links editoriais; os 7 formatos de prefixo editorial parametrizados; o caso degenerado do ID 47; rejeição de entradas malformadas (7 casos parametrizados), IDs duplicados; e checagem integral dos 63 registros do dataset oficial.
+- `tests/test_indexar_e_buscar.py` **(6 funções):** normalização L2 dos embeddings; deduplicação por par `(titulo, texto)`; filtro de texto curto (ID 47); preservação dos IDs originais no `IndexIDMap` do FAISS; remoção de stopwords PT-BR no BM25; fórmula do RRF ignorando scores não positivos; e o fluxo offline→online ponta a ponta (indexar em disco → consultar sem reindexar).
+- `tests/test_classificar.py` **(5 funções):** ausência de vazamento de grupos no `StratifiedGroupKFold` (as republicações 9/52 e 32/55 nunca se separam); cálculo das margens do `LinearSVC`; validação dos contratos de todos os CSVs gerados (incluindo `previsoes.csv`); e sinalização correta do ID 47 na fila de revisão — tudo exercitado no corpus oficial com embeddings sintéticos.
+- `tests/test_lstm_temporal.py` **(5 funções):** monotonicidade e limitação do decaimento $g(\Delta t)$; sensibilidade da `TimeAwareLSTMCell` ao intervalo $\Delta t$; *forward/backward* com e sem decaimento (ablação limpa); causalidade estrita das janelas (rejeita $\Delta t < 0$); e diagnóstico temporal reproduzível no acervo oficial.
 
 ---
 
-## O que funcionou, o que não funcionou e próximos passos
+## Avaliação Crítica
 
-- **O que funcionou bem:** separação offline/online com FAISS persistido; limpeza preservando valores e links editoriais; remoção de stopwords PT-BR no BM25 e exclusão do ID 47 do índice de busca; troca do TF-IDF padrão para `char_wb` 3–5 (+6,3 pp na média de 30 sementes); triagem de revisão editorial por margem + concordância entre modelos fortes (apenas 4/13 alertas, capturando o erro provável do ID 31 e o ruído do ID 47).
-- **O que não funcionou / limitações:** nenhuma notícia do acervo liga explicitamente dólar e exportações, limitando a 3ª consulta; o E5 puro ainda confunde polaridade na 2ª consulta (ID 33, queda de desemprego); com apenas 50 rótulos (8–9 por classe), a variância entre partições é de ~3,4 pp; e a ausência de autocorrelação temporal no acervo sintético impede ganhos reais da T-LSTM.
-- **O que faria com mais tempo:** (1) criar um pequeno conjunto de julgamentos humanos graduados (0–3) para medir P@3 e nDCG@3 sem viés; (2) calibrar limiar de corte na busca para retornar menos de 3 artigos quando não houver evidência; (3) testar `query decomposition` para consultas compostas (ex.: dólar + exportações); (4) coletar mais notícias rotuladas reais do IBRE para reavaliar a T-LSTM em um fluxo com sazonalidade e ciclos macroeconômicos verdadeiros.
+### O que funcionou
+
+- **Arquitetura offline/online com FAISS persistido:** a separação entre indexação e consulta tornou a busca sub-milissegundo e reproduzível, e a escolha de `IndexFlatIP` sobre vetores L2-normalizados garante similaridade de cosseno exata (100% de recall) no corpus atual — com caminho documentado para `IndexIVFFlat`/`IndexHNSWFlat` em escala.
+- **Limpeza orientada por auditoria:** medir antes de tratar (54 notícias com entidades HTML, 11 com `<script>` de telemetria, 7 padrões de cabeçalho editorial) evitou uma limpeza genérica que teria destruído sinais úteis; preservar âncoras de links editoriais, valores numéricos e negações foi decisivo tanto para o BM25 quanto para os embeddings.
+- **Tratamento de duplicatas e ruído:** agrupar as republicações exatas (9/52 e 32/55) e excluir o ID 47 (`"Dólar."`) do índice de busca removeu distorções óbvias do top-3 e do TF-IDF; manter o registro preservado nos dados limpos e em `previsoes.csv` mantém a rastreabilidade.
+- **`char_wb` 3–5 no TF-IDF:** +6,3 pontos percentuais sobre o TF-IDF de palavras na média de 30 sementes, com o menor desvio-padrão — a captura de radicais morfológicos (*inflação/inflacionário*, *câmbio/cambial*) compensa a ausência de lematizador em português.
+- **Validação honesta na Etapa 4:** `StratifiedGroupKFold` impediu vazamento das duplicatas entre treino e validação, e a triagem por margem do SVC + divergência entre modelos independentes sinalizou só 4/13 previsões — capturando exatamente os casos de risco (ID 31 mal classificado, ID 47 degenerado, ID 61 em fronteira real).
+
+### O que não funcionou / limitações
+
+- **Cobertura do acervo na 3ª consulta:** nenhuma das 63 notícias analisa causalmente o efeito do dólar sobre exportações — o motor retorna os vizinhos mais próximos, mas a resposta "ideal" não existe no corpus; em produção isso pediria detecção de *no-answer* em vez de top-3 forçado.
+- **Polaridade em embeddings densos:** na 2ª consulta, o E5 ranqueou o ID 33 (*queda da taxa de desemprego*) em 3º por similaridade tópica, ignorando a direção oposta — limitação conhecida de bi-encoders em consultas com negação/polaridade.
+- **Variância inerente a 50 rótulos:** com 8–9 exemplos por classe, o desvio entre partições é de ~3,4 pp; diferenças menores que isso entre modelos (ex.: E5 vs TF-IDF em 30 sementes) não sustentam conclusões de superioridade.
+- **Ausência de estrutura temporal real:** o acervo sintético é balanceado ao longo do ano (autocorrelação lag-1 de `8,51%` < acaso), então não há como a T-LSTM demonstrar ganho temporal legítimo — a ablação confirmou que todo o ganho observado veio da projeção neural.
+
+### O que melhoraríamos com mais tempo
+
+1. **Gabarito graduado para busca:** construir julgamentos humanos em escala 0–3 para as consultas e medir P@3 e nDCG@3 sem viés de autoavaliação — hoje a avaliação da busca é apenas qualitativa. Uma extensão natural seria explorar um **LLM-as-judge** local para escalar os julgamentos de relevância, mas somente depois de calibrar a concordância (ex.: kappa com pesos quadráticos) contra o gabarito humano — um juiz não calibrado adiciona ruído de medição em vez de removê-lo.
+2. **Política de abstenção na busca:** calibrar limiar de score ou gap relativo para retornar menos de 3 artigos quando não houver evidência no corpus, em vez de forçar o top-3.
+3. **Decomposição de consultas compostas:** tratar consultas multi-aspecto (ex.: dólar *e* exportações) com *query decomposition* + fusão de resultados por aspecto.
+4. **Dados reais para o estudo temporal:** reavaliar a T-LSTM em um fluxo real do IBRE com sazonalidade e clusters de agenda (semana do Copom, divulgações encadeadas de IGP-M/IPCA/INCC), onde a hipótese de dependência temporal é testável de fato.
 
 ---
 
@@ -272,3 +322,28 @@ pipeline-ibge-busca-semanatica/
 ├── indice/                        # Artefatos locais do índice FAISS (ignorado no Git)
 └── resultados/                    # CSVs/JSONs detalhados de busca, classificação e temporal
 ```
+
+---
+
+## Referências e Materiais Consultados
+
+### Artigos e fundamentação teórica
+
+- **Hochreiter, S., & Schmidhuber, J. (1997).** *Long Short-Term Memory*. Neural Computation, 9(8), 1735–1780 — base da célula recorrente utilizada no estudo temporal.
+- **Gers, F. A., Schmidhuber, J., & Cummins, F. (2000).** *Learning to Forget: Continual Prediction with LSTM*. Neural Computation, 12(10) — portão de esquecimento.
+- **Baytas, I. M., et al. (2017).** *Patient Subtyping via Time-Aware LSTM Networks*. KDD '17 — decomposição curto/longo prazo e decaimento $g(\Delta t)$ adotados na `TimeAwareLSTMCell`.
+- **Zhu, Y., et al. (2017).** *What to Do Next: Modeling User Behaviors by Time-LSTM*. IJCAI '17 — alternativa com portões temporais avaliada no desenho.
+- **Neil, D., Pfeiffer, M., & Liu, S.-C. (2016).** *Phased LSTM*. NeurIPS 29 — alternativa com portão oscilatório avaliada no desenho.
+- **Cormack, G. V., Clarke, C. L. A., & Buettcher, S. (2009).** *Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods*. SIGIR '09 — fórmula do `Hibrido_RRF` com $k = 60$.
+- **Wang, L., et al. (2022).** *Text Embeddings by Weakly-Supervised Contrastive Pre-training* (família E5). arXiv:2212.03533 — fundamentação do modelo de embeddings.
+- **Robertson, S., & Zaragoza, H. (2009).** *The Probabilistic Relevance Framework: BM25 and Beyond*. FnTIR 3(4) — base do comparativo lexical `BM25_Limpo`.
+
+### Documentação e tutoriais de referência
+
+- **Model card `intfloat/multilingual-e5-small`** (<https://huggingface.co/intfloat/multilingual-e5-small>) — prefixos `passage:`/`query:` e convenções de uso da família E5 adotadas na indexação e na busca.
+- **Sentence-Transformers documentation** (<https://www.sbert.net/>) — encoding em CPU, normalização de embeddings e padrões de busca semântica.
+- **FAISS wiki** (<https://github.com/facebookresearch/faiss/wiki>) — escolha entre `IndexFlatIP` e índices aproximados, `IndexIDMap` e persistência em disco.
+- **scikit-learn User Guide** (<https://scikit-learn.org/stable/user_guide.html>) — `TfidfVectorizer` (`char_wb`, `sublinear_tf`), `Pipeline` para validação cruzada sem vazamento, `StratifiedGroupKFold` e `LinearSVC`/`LogisticRegression`.
+- **PyTorch documentation e tutoriais** (<https://pytorch.org/docs/>) — `nn.LSTMCell` como base da `TimeAwareLSTMCell` customizada, `AdamW` e boas práticas de treinamento em CPU.
+- **rank-bm25** (<https://github.com/dorianbrown/rank_bm25>) — implementação de referência do `BM25Okapi` usada no comparativo lexical.
+- **Beautiful Soup documentation** (<https://www.crummy.com/software/BeautifulSoup/bs4/doc/>) — remoção de scripts/comentários/rodapés preservando texto de links editoriais.
